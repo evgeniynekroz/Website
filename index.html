@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NekrozDEV | Portfolio</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: rgba(20, 20, 20, 0.6);
+            --accent: #00f2ff;
+            --accent-secondary: #7000ff;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- ФОНОВЫЙ ШАР (CYBER ORB) --- */
+        .ambient-orb {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(0, 242, 255, 0.15) 0%, rgba(112, 0, 255, 0.1) 40%, transparent 70%);
+            filter: blur(80px);
+            z-index: -1;
+            animation: orb-pulse 10s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes orb-pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.6; }
+        }
+
+        /* --- ЗАСТАВКА (PRELOADER) --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .glitch-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: white;
+            position: relative;
+            letter-spacing: 10px;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -1px 0 #00fff9;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(12px, 9999px, 86px, 0); }
+            5% { clip: rect(86px, 9999px, 14px, 0); }
+            10% { clip: rect(22px, 9999px, 6px, 0); }
+            15% { clip: rect(65px, 9999px, 34px, 0); }
+            20% { clip: rect(32px, 9999px, 86px, 0); }
+            100% { clip: rect(62px, 9999px, 12px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(82px, 9999px, 16px, 0); }
+            10% { clip: rect(2px, 9999px, 94px, 0); }
+            20% { clip: rect(42px, 9999px, 2px, 0); }
+            100% { clip: rect(12px, 9999px, 62px, 0); }
+        }
+
+        /* --- ОСНОВНОЙ КОНТЕНТ --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        header {
+            text-align: center;
+            margin: 80px 0 60px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* СЕТКА (GRID) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        /* КАРТОЧКИ */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 242, 255, 0.3);
+            box-shadow: 0 10px 40px -10px rgba(0, 242, 255, 0.15);
+        }
+
+        /* Блик при наведении */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: 0.5s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 i {
+            font-size: 1.2rem;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            color: #d0d0d0;
+            line-height: 1.6;
+        }
+        
+        li strong {
+            color: #fff;
+        }
+
+        .pill {
+            display: inline-block;
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        /* ССЫЛКИ */
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: #d0d0d0;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+            background: rgba(255,255,255,0.03);
+            margin-bottom: 10px;
+        }
+
+        .link-item:hover {
+            background: rgba(255,255,255,0.08);
+            color: white;
+        }
+
+        .link-item i {
+            width: 20px;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        /* ЦИТАТА */
+        .quote-box {
+            margin-top: 60px;
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .quote-text {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .quote-author {
+            color: var(--accent-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 768px) {
+            .glitch-text { font-size: 3rem; }
+            h1 { font-size: 2.5rem; }
+            .ambient-orb { width: 90vw; height: 90vw; }
+        }
+
+        /* Utility classes */
+        .text-accent { color: var(--accent); }
+        .mt-2 { margin-top: 20px; }
+        .full-width { grid-column: 1 / -1; }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="glitch-text" data-text="NEKROZ">NEKROZ</div>
+    </div>
+
+    <div class="ambient-orb"></div>
+
+    <div class="container" id="content">
+        <header>
+            <h1>NekrozDEV</h1>
+            <p class="tagline">DEVELOPER • DESIGNER • GAMER</p>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <h2><i class="fas fa-fingerprint"></i> Identity</h2>
+                <ul>
+                    <li><strong>Имя:</strong> Евгений (Жека)</li>
+                    <li><strong>Nicknames:</strong> Nekroz, NekrozDEV</li>
+                    <li><strong>Возраст:</strong> 14 <span class="pill">lvl</span> (10 ноября)</li>
+                    <li><strong>Статус:</strong> Программист-любитель</li>
+                    <li><strong>Устройство:</strong> Redmi Note 13 <span style="font-size: 0.8em; opacity: 0.7;">(120Hz | 8/256)</span></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-code"></i> Skills & Hobbies</h2>
+                <ul>
+                    <li><i class="fas fa-terminal text-accent"></i> Python (Learning)</li>
+                    <li><i class="fas fa-palette text-accent"></i> Web Design</li>
+                    <li><i class="fas fa-gamepad text-accent"></i> Gaming</li>
+                    <li><i class="fas fa-language text-accent"></i> English (Basic)</li>
+                </ul>
+                <div style="margin-top: 15px; font-size: 0.9rem; color: #aaa;">
+                    "Готов тратить часы на вещи, которые забудутся через день." — Это путь самурая.
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h2><i class="fas fa-rocket"></i> Projects</h2>
+                <a href="https://t.me/romashka_bbot" target="_blank" class="link-item">
+                    <i class="fab fa-telegram-plane"></i>
+                    <div>
+                        <strong>@romashka_bbot</strong>
+                        <div style="font-size: 0.85rem; color: #888;">Мой телеграм бот</div>
+                    </div>
+                </a>
+                <a href="https://t.me/nekrozxxxgod" target="_blank" class="link-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <div>
+                        <strong>Telegram Channel</strong>
+                        <div style="font-size: 0.85rem; color: #888;">Мой блог и новости (@nekrozxxxgod)</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="card full-width">
+                <h2><i class="fas fa-link"></i> Connections</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                    <a href="https://t.me/NekrozDEV" target="_blank" class="link-item">
+                        <i class="fab fa-telegram"></i> Telegram
+                    </a>
+                    <div class="link-item">
+                        <i class="fab fa-discord"></i> Discord: eugen7645
+                    </div>
+                    <a href="https://m.vk.com/nekrozdev" target="_blank" class="link-item">
+                        <i class="fab fa-vk"></i> VKontakte
+                    </a>
+                    <a href="mailto:nekrozoffc@mail.ru" class="link-item">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+                
+                <h3 class="mt-2" style="font-size: 1rem; color: #fff; margin-bottom: 10px;">Gaming Profiles:</h3>
+                <div class="link-item" style="cursor: default;">
+                    <i class="fas fa-cube"></i> GD: NeNekroz
+                </div>
+                <div class="link-item" style="cursor: default;">
+                    <i class="fas fa-trophy"></i> Supercell: TrustyGoldenDarWin
+                </div>
+            </div>
+            
+            <div class="card full-width">
+                <h2><i class="fas fa-info-circle"></i> Trivia</h2>
+                <p style="color: #ccc; line-height: 1.6;">
+                    Ник был придуман случайно. Оказалось, что существует медицинский термин "некроз", но мой ник читается с ударением на <strong>Е</strong> (нЕкроз).
+                </p>
+            </div>
+        </div>
+
+        <div class="quote-box">
+            <p class="quote-text">
+                "don't mind us we're just spilling our guts<br>
+                if this is love i don't wanna be hanging by the neck<br>
+                before an audience of death"
+            </p>
+            <div class="quote-author">// VIBE</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const preloader = document.getElementById('preloader');
+            const content = document.getElementById('content');
+
+            // Имитация загрузки
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+                
+                // Плавное появление контента
+                setTimeout(() => {
+                    content.style.opacity = '1';
+                    content.style.transform = 'translateY(0)';
+                }, 300);
+            }, 2500); // 2.5 секунды на заставку
+        });
+    </script>
+</body>
+  </html>
